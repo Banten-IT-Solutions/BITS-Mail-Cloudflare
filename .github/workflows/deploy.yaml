@@ -108,7 +108,6 @@ jobs:
             }
           '
           if [ -f .worker-secrets.json ]; then
-            cat .worker-secrets.json | head -c 200; echo
             pnpm exec wrangler secret bulk .worker-secrets.json --config wrangler.jsonc
             rm -f .worker-secrets.json
           fi
